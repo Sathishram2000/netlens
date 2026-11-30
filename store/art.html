@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Store artwork. Serve the repo root (python3 -m http.server) and open
+     store/art.html?s=1|2|3 at 1280×800, or ?s=promo at 440×280, then screenshot. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Netlens store art</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  :root { --lime: #b5f28a; --mute: #8a918a; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    font-family: Manrope, -apple-system, sans-serif; color: #f2f4f1; -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(70% 70% at 0% 0%, rgba(84, 140, 60, .45), transparent 70%),
+      radial-gradient(50% 60% at 100% 100%, rgba(60, 110, 45, .22), transparent 70%),
+      #090b09;
+  }
+
+  /* 1280×800 screenshots */
+  .shot { display: none; width: 1280px; height: 800px; padding: 0 0 0 88px; align-items: center; gap: 56px; }
+  .copy { width: 470px; flex: none; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border-radius: 99px; background: rgba(255,255,255,.06); font-weight: 700; font-size: 17px; }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  h1 { font-size: 52px; line-height: 1.04; letter-spacing: -.035em; font-weight: 800; margin: 28px 0 18px; }
+  h1 em { font-style: normal; color: var(--lime); }
+  .sub { font-size: 19px; line-height: 1.5; color: var(--mute); font-weight: 500; }
+  ul { list-style: none; padding: 0; margin-top: 30px; display: grid; gap: 14px; }
+  li { display: flex; gap: 12px; align-items: center; font-size: 17px; font-weight: 600; color: #dfe3de; }
+  li::before { content: "✓"; flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: #0f160b; font-size: 14px; font-weight: 800; }
+
+  /* faux browser window with the panel docked on the right */
+  .win {
+    position: relative; flex: none; width: 640px; height: 680px; border-radius: 18px; overflow: hidden;
+    background: #f4f5f7; display: flex; flex-direction: column;
+    box-shadow: 0 40px 100px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .bar { height: 44px; flex: none; background: #e6e8ec; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; background: #c9ccd3; }
+  .bar i:nth-child(1) { background: #ff5f57; } .bar i:nth-child(2) { background: #febc2e; } .bar i:nth-child(3) { background: #28c840; }
+  .bar span { margin-left: 14px; flex: 1; height: 26px; border-radius: 8px; background: #fff; }
+  .body { flex: 1; display: flex; min-height: 0; }
+  .page { flex: 1; padding: 28px 24px; display: grid; align-content: start; gap: 14px; }
+  .page b { display: block; height: 14px; border-radius: 7px; background: #dfe2e8; }
+  .page .hero { height: 120px; border-radius: 14px; background: linear-gradient(135deg, #e3e6ec, #d5d9e1); }
+  .page .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .page .card { height: 90px; border-radius: 12px; background: #e6e8ed; }
+  .panel { width: 330px; flex: none; background: #090b09 center top / cover no-repeat; border-left: 1px solid #000; }
+
+  /* 440×280 promo tile */
+  .promo { display: none; width: 440px; height: 280px; padding: 30px 0 0 30px; position: relative; overflow: hidden; }
+  .promo img.logo { width: 54px; height: 54px; border-radius: 15px; }
+  .promo h2 { font-size: 38px; font-weight: 800; letter-spacing: -.03em; margin: 14px 0 6px; }
+  .promo p { width: 210px; font-size: 15px; line-height: 1.4; color: var(--mute); font-weight: 600; }
+  .promo p em { font-style: normal; color: var(--lime); }
+  .promo .peek {
+    position: absolute; right: -40px; top: 26px; width: 210px; height: 452px; border-radius: 16px;
+    background: center top / cover no-repeat; transform: rotate(-6deg);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.1);
+  }
+
+  body[data-s="1"] #s1, body[data-s="2"] #s2, body[data-s="3"] #s3 { display: flex; }
+  body[data-s="promo"] .promo { display: block; }
+</style>
+</head>
+<body>
+
+<template id="win">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span></span></div>
+    <div class="body"><div class="page"><div class="hero"></div><b style="width:70%"></b><b style="width:90%"></b><b style="width:55%"></b>
+      <div class="row"><div class="card"></div><div class="card"></div></div><div class="row"><div class="card"></div><div class="card"></div></div>
+      <b style="width:80%"></b><b style="width:60%"></b></div><div class="panel"></div></div></div>
+</template>
+
+<section class="shot" id="s1" data-img="../docs/timeline.jpg">
+  <div class="copy">
+    <div class="brand"><img src="../icons/128.png" alt="">Netlens</div>
+    <h1>Every API call, <em>right beside the page.</em></h1>
+    <p class="sub">A clean network inspector in Chrome's side panel. No DevTools needed.</p>
+    <ul><li>APIs-only view hides scripts, assets and trackers</li><li>Timeline with status, size and duration</li><li>Filter by host in one tap</li></ul>
+  </div>
+</section>
+
+<section class="shot" id="s2" data-img="../docs/response.jpg">
+  <div class="copy">
+    <div class="brand"><img src="../icons/128.png" alt="">Netlens</div>
+    <h1>Request → response, <em>at a glance.</em></h1>
+    <p class="sub">Click any call to see what was sent and what came back.</p>
+    <ul><li>Syntax-highlighted JSON responses</li><li>Headers, query params and request body</li><li>Copy as cURL in one click</li></ul>
+  </div>
+</section>
+
+<section class="shot" id="s3" data-img="../docs/timing.jpg">
+  <div class="copy">
+    <div class="brand"><img src="../icons/128.png" alt="">Netlens</div>
+    <h1>Know where <em>the time goes.</em></h1>
+    <p class="sub">A full timing breakdown for every request, from DNS to download.</p>
+    <ul><li>DNS, connect, SSL, TTFB and download</li><li>Spot slow and failing calls instantly</li><li>Private: nothing leaves your browser</li></ul>
+  </div>
+</section>
+
+<section class="promo">
+  <img class="logo" src="../icons/128.png" alt="">
+  <h2>Netlens</h2>
+  <p>See every <em>API call</em> right in Chrome's side panel.</p>
+  <div class="peek" style="background-image:url(../docs/timeline.jpg)"></div>
+</section>
+
+<script>
+  document.body.dataset.s = new URLSearchParams(location.search).get('s') || '1';
+  for (const s of document.querySelectorAll('.shot')) {
+    s.append(document.getElementById('win').content.cloneNode(true));
+    s.querySelector('.panel').style.backgroundImage = `url(${s.dataset.img})`;
+  }
+</script>
+</body>
+</html>

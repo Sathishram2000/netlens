@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Netlens — Network Inspector",
   "version": "1.0.0",
-  "description": "A beautiful side panel that shows every network request on the current page, with headers, payload, response and timing.",
+  "description": "See every API call a page makes — payloads, responses and timing — in Chrome's side panel, without opening DevTools.",
   "permissions": ["sidePanel", "debugger", "tabs"],
   "background": { "service_worker": "background.js" },
   "action": { "default_title": "Open Netlens" },
