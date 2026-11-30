@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Netlens — Network Inspector",
+  "version": "1.0.0",
+  "description": "A beautiful side panel that shows every network request on the current page, with headers, payload, response and timing.",
+  "permissions": ["sidePanel", "debugger", "tabs"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Open Netlens" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
